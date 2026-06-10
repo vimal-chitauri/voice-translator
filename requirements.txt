@@ -1,0 +1,5 @@
+flask>=2.3.0
+faster-whisper>=0.10.0
+deep-translator>=1.11.0
+gTTS>=2.5.0
+gunicorn>=21.0.0

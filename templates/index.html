@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Listener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app">
+
+    <header>
+        <span class="icon">👂</span>
+        <h1>Live Listener</h1>
+        <p>Tap the button — read any conversation in your language</p>
+    </header>
+
+    <!-- Controls -->
+    <div class="controls">
+        <label class="ctrl-label" for="targetLang">Translate everything to</label>
+        <select id="targetLang" class="lang-select">
+            <option value="en">English</option>
+            <option value="af">Afrikaans</option>
+            <option value="ar">Arabic</option>
+            <option value="bn">Bengali</option>
+            <option value="zh-CN">Chinese</option>
+            <option value="cs">Czech</option>
+            <option value="nl">Dutch</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="el">Greek</option>
+            <option value="gu">Gujarati</option>
+            <option value="iw">Hebrew</option>
+            <option value="hi">Hindi</option>
+            <option value="hu">Hungarian</option>
+            <option value="id">Indonesian</option>
+            <option value="it">Italian</option>
+            <option value="ja">Japanese</option>
+            <option value="kn">Kannada</option>
+            <option value="ko">Korean</option>
+            <option value="ms">Malay</option>
+            <option value="ml">Malayalam</option>
+            <option value="mr">Marathi</option>
+            <option value="ne">Nepali</option>
+            <option value="fa">Persian</option>
+            <option value="pl">Polish</option>
+            <option value="pt">Portuguese</option>
+            <option value="pa">Punjabi</option>
+            <option value="ro">Romanian</option>
+            <option value="ru">Russian</option>
+            <option value="si">Sinhala</option>
+            <option value="es">Spanish</option>
+            <option value="sw">Swahili</option>
+            <option value="sv">Swedish</option>
+            <option value="tl">Tagalog</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+            <option value="th">Thai</option>
+            <option value="tr">Turkish</option>
+            <option value="uk">Ukrainian</option>
+            <option value="ur">Urdu</option>
+            <option value="vi">Vietnamese</option>
+        </select>
+    </div>
+
+    <!-- Big toggle button -->
+    <div class="btn-wrap">
+        <button id="toggleBtn" class="toggle-btn">
+            <span class="btn-icon">🎙️</span>
+            <span id="btnLabel">Tap to Start</span>
+        </button>
+        <div id="statusLine" class="status-line">Ready</div>
+    </div>
+
+    <!-- Live transcript -->
+    <div id="transcript" class="transcript">
+        <div id="emptyState" class="empty-state">
+            <p>Conversation will appear here as you listen...</p>
+        </div>
+    </div>
+
+    <!-- Clear button -->
+    <button id="clearBtn" class="clear-btn hidden">Clear transcript</button>
+
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
