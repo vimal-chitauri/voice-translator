@@ -7,9 +7,17 @@ import uuid
 app = Flask(__name__)
 
 MODEL_SIZE = os.environ.get("WHISPER_MODEL", "tiny")
-print(f"Loading Whisper model ({MODEL_SIZE})...")
-model = WhisperModel(MODEL_SIZE, device="cpu", compute_type="int8")
-print("Whisper ready!")
+
+# Lazy-loaded so gunicorn workers start fast and routes register cleanly
+_model = None
+
+def get_model():
+    global _model
+    if _model is None:
+        print(f"Loading Whisper model ({MODEL_SIZE})...")
+        _model = WhisperModel(MODEL_SIZE, device="cpu", compute_type="int8")
+        print("Whisper ready!")
+    return _model
 
 # Use /tmp in production so it works on read-only filesystems (Render, etc.)
 UPLOAD_DIR = os.environ.get("UPLOAD_DIR", "/tmp/voice_uploads")
@@ -46,6 +54,11 @@ def index():
     return render_template("index.html")
 
 
+@app.route("/health")
+def health():
+    return "ok", 200
+
+
 @app.route("/listen", methods=["POST"])
 def listen():
     """Receive an audio chunk, transcribe it, and translate to target language."""
@@ -59,7 +72,7 @@ def listen():
     request.files["audio"].save(audio_path)
 
     try:
-        segments, info = model.transcribe(audio_path, beam_size=5)
+        segments, info = get_model().transcribe(audio_path, beam_size=5)
         original_text = " ".join(seg.text for seg in segments).strip()
 
         if not original_text:
